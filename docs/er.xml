@@ -1,0 +1,35 @@
+<mxfile host="app.diagrams.net" modified="2025-11-29T00:00:00.000Z" agent="5.0" version="20.6.3">
+  <diagram id="main" name="ERD">
+    <mxGraphModel dx="1292" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="users" value="Users&#xa;id (PK)&#xa;username&#xa;full_name&#xa;role&#xa;password_hash" style="shape=table;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="80" width="180" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="equipment" value="Equipment&#xa;id (PK)&#xa;name&#xa;inventory_number&#xa;serial_number&#xa;purchase_date&#xa;status&#xa;created_by_id (FK)&#xa;category_id (FK)&#xa;location_id (FK)&#xa;employee_id (FK)" style="shape=table;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="320" y="80" width="230" height="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="categories" value="Categories&#xa;id (PK)&#xa;name" style="shape=table;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="80" width="160" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="locations" value="Locations&#xa;id (PK)&#xa;room_number&#xa;department_id (FK)" style="shape=table;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="230" width="180" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="departments" value="Departments&#xa;id (PK)&#xa;name" style="shape=table;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="860" y="230" width="180" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="employees" value="Employees&#xa;id (PK)&#xa;full_name&#xa;position&#xa;department_id (FK)" style="shape=table;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="860" y="80" width="200" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="r1" edge="1" parent="1" source="equipment" target="users" value="1:N" style="endArrow=classic;html=1;"/>
+        <mxCell id="r2" edge="1" parent="1" source="equipment" target="categories" value="1:N" style="endArrow=classic;html=1;"/>
+        <mxCell id="r3" edge="1" parent="1" source="equipment" target="employees" value="1:N" style="endArrow=classic;html=1;"/>
+        <mxCell id="r4" edge="1" parent="1" source="equipment" target="locations" value="1:N" style="endArrow=classic;html=1;"/>
+        <mxCell id="r5" edge="1" parent="1" source="locations" target="departments" value="1:N" style="endArrow=classic;html=1;"/>
+        <mxCell id="r6" edge="1" parent="1" source="employees" target="departments" value="1:N" style="endArrow=classic;html=1;"/>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

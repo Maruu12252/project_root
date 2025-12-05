@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Обладнання{% endblock %}
+
+{% block content %}
+<div class="list-header">
+    <h1>Список обладнання</h1>
+    {% if current_user.is_authenticated %}
+        <a href="{{ url_for('main.equipment_add') }}" class="btn-primary">
+            + Додати обладнання
+        </a>
+    {% endif %}
+</div>
+
+<form method="get" class="filter-bar">
+    <input type="text" name="search"
+           placeholder="Пошук (назва, інв. номер, серійний номер)"
+           value="{{ search }}">
+
+    <select name="status">
+        <option value="">Будь-який статус</option>
+        <option value="В експлуатації" {% if status == 'В експлуатації' %}selected{% endif %}>В експлуатації</option>
+        <option value="На ремонті" {% if status == 'На ремонті' %}selected{% endif %}>На ремонті</option>
+        <option value="Списано" {% if status == 'Списано' %}selected{% endif %}>Списано</option>
+    </select>
+
+    <select name="category_id">
+        <option value="">Усі категорії</option>
+        {% for c in categories %}
+            <option value="{{ c.id }}" {% if category_id==c.id|string %}selected{% endif %}>
+                {{ c.name }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <button type="submit" class="btn-primary">Фільтрувати</button>
+    <a href="{{ url_for('main.equipment_list') }}" class="btn-secondary">Скинути</a>
+</form>
+
+{% if equipments %}
+<table class="data-table">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Назва</th>
+        <th>Інв. номер</th>
+        <th>Статус</th>
+        <th>Категорія</th>
+        <th>Місце</th>
+        <th>Відповідальний</th>
+        <th>Дії</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for eq in equipments %}
+        <tr>
+            <td>{{ eq.id }}</td>
+            <td>{{ eq.name }}</td>
+            <td>{{ eq.inventory_number }}</td>
+            <td>{{ eq.status }}</td>
+            <td>{{ eq.category.name if eq.category }}</td>
+            <td>{{ eq.location.room_number if eq.location }}</td>
+            <td>{{ eq.employee.full_name if eq.employee }}</td>
+            <td class="table-actions">
+                {% if current_user.is_authenticated and
+                      (current_user.is_admin
+                       or (eq.created_by_id is not none and eq.created_by_id == current_user.id)) %}
+                    <a href="{{ url_for('main.equipment_edit', eq_id=eq.id) }}"
+                       class="btn-link">Редагувати</a>
+
+                    <button type="button"
+                            class="btn-link btn-danger-link"
+                            onclick="openDeleteModal({{ eq.id }}, '{{ eq.name|e }}')">
+                        Видалити
+                    </button>
+                {% else %}
+                    <span class="badge-muted">Лише перегляд</span>
+                {% endif %}
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+    <p class="empty-state">Поки що немає записів.</p>
+{% endif %}
+
+<div id="delete-modal" class="modal-backdrop">
+    <div class="modal">
+        <h3>Підтвердження видалення</h3>
+        <p id="delete-modal-text"></p>
+        <form id="delete-form" method="post">
+            <button type="submit" class="btn-danger">Так, видалити</button>
+            <button type="button" class="btn-secondary" onclick="closeDeleteModal()">Скасувати</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const modal = document.getElementById('delete-modal');
+    const modalText = document.getElementById('delete-modal-text');
+    const deleteForm = document.getElementById('delete-form');
+
+    function openDeleteModal(id, name) {
+        modalText.textContent = `Видалити обладнання "${name}" (ID: ${id})?`;
+        deleteForm.action = `/equipment/${id}/delete`;
+        modal.classList.add('open');
+    }
+
+    function closeDeleteModal() {
+        modal.classList.remove('open');
+    }
+</script>
+{% endblock %}

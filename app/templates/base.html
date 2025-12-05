@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <title>{% block title %}Система інвентаризації обладнання{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<header class="topbar">
+    <div class="container topbar-inner">
+        <div class="brand">
+            <span class="brand-icon">💻</span>
+            <span class="brand-title">Система інвентаризації обладнання</span>
+        </div>
+        <nav class="nav-links">
+            <a href="{{ url_for('main.index') }}">Головна</a>
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('main.equipment_list') }}">Обладнання</a>
+                <span class="user-pill">
+                    {{ current_user.username }}{% if current_user.is_admin %} (admin){% endif %}
+                </span>
+                <a href="{{ url_for('main.logout') }}">Вихід</a>
+            {% else %}
+                <a href="{{ url_for('main.login') }}">Вхід</a>
+                <a href="{{ url_for('main.register') }}">Реєстрація</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+<main class="container main-content">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-messages">
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <small>&copy; 2025.</small>
+    </div>
+</footer>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

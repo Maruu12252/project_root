@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {% if equipment %}Редагування обладнання{% else %}Додавання обладнання{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="form-wrapper">
+    <div class="form-card">
+        <h1>
+            {% if equipment %}Редагування обладнання{% else %}Додавання обладнання{% endif %}
+        </h1>
+
+        <form method="post" class="detail-form">
+            <label for="name">Назва *</label>
+            <input type="text" id="name" name="name"
+                   value="{{ equipment.name if equipment else '' }}" required>
+
+            <label for="inventory_number">Інвентарний номер *</label>
+            <input type="text" id="inventory_number" name="inventory_number"
+                   value="{{ equipment.inventory_number if equipment else '' }}" required>
+
+            <label for="serial_number">Серійний номер</label>
+            <input type="text" id="serial_number" name="serial_number"
+                   value="{{ equipment.serial_number if equipment else '' }}">
+
+            <label for="purchase_date">Дата придбання</label>
+            <input type="date" id="purchase_date" name="purchase_date"
+                   value="{{ equipment.purchase_date if equipment and equipment.purchase_date }}">
+
+            <label for="status">Статус</label>
+            {% set current_status = equipment.status if equipment else 'В експлуатації' %}
+            <select id="status" name="status">
+                <option value="В експлуатації" {{ 'selected' if current_status == 'В експлуатації' }}>В експлуатації</option>
+                <option value="На ремонті" {{ 'selected' if current_status == 'На ремонті' }}>На ремонті</option>
+                <option value="Списано" {{ 'selected' if current_status == 'Списано' }}>Списано</option>
+            </select>
+
+            <label for="category_id">Категорія</label>
+            <select id="category_id" name="category_id">
+                <option value="">— не обрано —</option>
+                {% for c in categories %}
+                    <option value="{{ c.id }}"
+                            {% if equipment and equipment.category_id == c.id %}selected{% endif %}>
+                        {{ c.name }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label for="location_id">Місцезнаходження (аудиторія)</label>
+            <select id="location_id" name="location_id">
+                <option value="">— не обрано —</option>
+                {% for loc in locations %}
+                    <option value="{{ loc.id }}"
+                            {% if equipment and equipment.location_id == loc.id %}selected{% endif %}>
+                        {{ loc.room_number }} ({{ loc.department.name }})
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label for="employee_id">Відповідальна особа</label>
+            <select id="employee_id" name="employee_id">
+                <option value="">— не обрано —</option>
+                {% for emp in employees %}
+                    <option value="{{ emp.id }}"
+                            {% if equipment and equipment.employee_id == emp.id %}selected{% endif %}>
+                        {{ emp.full_name }} ({{ emp.department.name }})
+                    </option>
+                {% endfor %}
+            </select>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">
+                    {% if equipment %}Зберегти зміни{% else %}Додати{% endif %}
+                </button>
+                <a href="{{ url_for('main.equipment_list') }}" class="btn-outline">Скасувати</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

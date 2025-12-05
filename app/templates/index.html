@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Головна — Інвентаризація{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Головна сторінка</h1>
+    <p class="hero-text">
+        Система призначена для обліку та інвентаризації обладнання в університеті:
+        компʼютери, монітори, принтери, мережеві пристрої тощо.
+    </p>
+    <p class="hero-text">
+        Для роботи із системою перейдіть до
+        {% if current_user.is_authenticated %}
+            <a href="{{ url_for('main.equipment_list') }}">списку обладнання</a>.
+        {% else %}
+            <a href="{{ url_for('main.login') }}">форми входу</a> або
+            <a href="{{ url_for('main.register') }}">зареєструйтесь</a>.
+        {% endif %}
+    </p>
+</section>
+
+<section class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon">🖥</div>
+        <div class="stat-number">{{ total_equipment }}</div>
+        <div class="stat-label">Одиниць обладнання</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">📦</div>
+        <div class="stat-number">{{ total_categories }}</div>
+        <div class="stat-label">Категорій</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">🏛</div>
+        <div class="stat-number">{{ total_departments }}</div>
+        <div class="stat-label">Підрозділів</div>
+    </div>
+</section>
+{% endblock %}
